@@ -1,5 +1,7 @@
 import sys
 import importlib
+import numpy as np
+import pandas as pd
 
 
 def check_dependencies() -> bool:
@@ -23,10 +25,32 @@ def check_dependencies() -> bool:
 
     return all_ok
 
-def show_install_instructions() -> None:
-    print("\nMissing dependencies detected!")
-    print("\nTo install with pip:")
-    print("  pip install -r requirements.txt")
-    print("\nTo install with Poetry:")
-    print(poetry install")
 
+def generate_matrix_data() -> np.ndarray:
+    dados = np.random.randn(1000)
+    return dados
+
+
+def analyze_data(data: np.ndarray) -> pd.DataFrame:
+    df = pd.DataFrame({"value": data})
+    print(f"Processing {len(df)} data points...")
+    print(f"Mean: {df['value'].mean():.2f}")
+    print(f"Std Dev: {df['value'].std():.2f}")
+    return df
+
+
+def main() -> None:
+    if not check_dependencies():
+        print("\nInstall missing dependencies with:")
+        print("  pip install -r requirements.txt")
+        print("  # or")
+        print("  poetry install")
+        sys.exit(1)
+
+    print("\nAnalyzing Matrix data...")
+    data = generate_matrix_data()
+    df = analyze_data(data)
+
+
+if __name__ == "__main__":
+    main()
